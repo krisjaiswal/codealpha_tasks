@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura Calculator - A modern, responsive, and elegant calculator application with light and dark themes, keyboard support, and advanced functions.">
+  <title>Aura Calculator - Precision & Elegance</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background shapes for premium depth -->
+  <div class="ambient-glow bg-shape-1" aria-hidden="true"></div>
+  <div class="ambient-glow bg-shape-2" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <main class="calculator-card" aria-label="Aura Calculator Card">
+      <!-- Calculator Header: Theme & Sound Controls -->
+      <header class="calculator-header">
+        <span class="brand-logo">Aura</span>
+        <div class="control-buttons">
+          <!-- Audio Toggle -->
+          <button id="sound-toggle" class="control-btn" aria-label="Toggle sound feedback (Currently off)" title="Toggle sound feedback">
+            <svg class="icon sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+            <svg class="icon sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+          
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="control-btn" aria-label="Switch to dark theme" title="Switch theme">
+            <!-- Sun Icon (Light Mode indicator, shown when dark mode is active) -->
+            <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <!-- Moon Icon (Dark Mode indicator, shown when light mode is active) -->
+            <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Calculator Display Area -->
+      <section class="calculator-display" aria-label="Display panel">
+        <div id="expression-display" class="expression-line" aria-live="polite" aria-label="Expression history"></div>
+        <div class="main-display-container">
+          <div id="main-display" class="main-line" aria-live="polite" aria-label="Current value">0</div>
+        </div>
+      </section>
+
+      <!-- Keypad Panel -->
+      <section class="calculator-keypad" aria-label="Keypad buttons">
+        <!-- Row 1 -->
+        <button class="btn btn-utility" data-action="ce" aria-label="Clear entry">CE</button>
+        <button class="btn btn-utility" data-action="c" aria-label="Clear all">C</button>
+        <button class="btn btn-utility" data-action="backspace" aria-label="Backspace" title="Backspace">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+        <button class="btn btn-operator" data-action="divide" aria-label="Divide">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-utility" data-action="square" aria-label="Square (x squared)">x²</button>
+        <button class="btn btn-utility" data-action="sqrt" aria-label="Square root">√</button>
+        <button class="btn btn-utility" data-action="percent" aria-label="Percentage">%</button>
+        <button class="btn btn-operator" data-action="multiply" aria-label="Multiply">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-number" data-value="7" aria-label="Seven">7</button>
+        <button class="btn btn-number" data-value="8" aria-label="Eight">8</button>
+        <button class="btn btn-number" data-value="9" aria-label="Nine">9</button>
+        <button class="btn btn-operator" data-action="subtract" aria-label="Subtract">-</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-number" data-value="4" aria-label="Four">4</button>
+        <button class="btn btn-number" data-value="5" aria-label="Five">5</button>
+        <button class="btn btn-number" data-value="6" aria-label="Six">6</button>
+        <button class="btn btn-operator" data-action="add" aria-label="Add">+</button>
+
+        <!-- Row 5 & 6 (Combined via grid-area logic for = button) -->
+        <button class="btn btn-number" data-value="1" aria-label="One">1</button>
+        <button class="btn btn-number" data-value="2" aria-label="Two">2</button>
+        <button class="btn btn-number" data-value="3" aria-label="Three">3</button>
+
+        <!-- Equals spans 2 rows -->
+        <button class="btn btn-equals" data-action="calculate" aria-label="Equals">=</button>
+
+        <button class="btn btn-number" data-action="negate" aria-label="Toggle positive or negative sign">±</button>
+        <button class="btn btn-number" data-value="0" aria-label="Zero">0</button>
+        <button class="btn btn-number" data-value="." aria-label="Decimal point">.</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
